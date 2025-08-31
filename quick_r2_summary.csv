@@ -1,0 +1,2 @@
+total_features_analyzed,total_features_in_dataset,max_r2_score,mean_r2_score,features_r2_gt_0.01,features_r2_gt_0.05,features_r2_gt_0.10,significant_features_count,features_positive_correlation,features_negative_correlation
+1325,2915,0.020335137926967728,0.0015099932405719056,11,0,0,35,829,496

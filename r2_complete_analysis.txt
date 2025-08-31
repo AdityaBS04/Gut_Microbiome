@@ -1,0 +1,104 @@
+R² TESTING ANALYSIS FOR DISEASE CLASSIFICATION TEXT MODEL
+======================================================================
+Total diseases tested: 17
+Valid Random Forest results: 16
+Valid Ridge results (filtered): 14
+
+RANDOM FOREST PERFORMANCE:
+----------------------------------------
+Mean R²: -0.365
+Median R²: 0.486
+Best R²: 0.938
+Worst R²: -7.596
+Standard deviation: 2.128
+
+Performance Categories:
+  Excellent (R² >= 0.8): 4 diseases
+  Good (0.6 <= R² < 0.8): 3 diseases
+  Fair (0.3 <= R² < 0.6): 2 diseases
+  Poor (R² < 0.3): 7 diseases
+
+TOP 5 PERFORMING DISEASES:
+----------------------------------------
+Arthritis Juvenile                 : R² = 0.938 (50 samples)
+Anorexia                           : R² = 0.894 (38 samples)
+Adenoma                            : R² = 0.874 (32 samples)
+Asthma                             : R² = 0.826 (50 samples)
+Arthritis Rheumatoid               : R² = 0.669 (50 samples)
+
+LOWEST 5 PERFORMING DISEASES:
+----------------------------------------
+Behcet Syndrome                    : R² = -7.596 (24 samples)
+Autism Spectrum Disorder           : R² = -2.367 (25 samples)
+Arthritis Reactive                 : R² = -0.859 (32 samples)
+Alzheimer Disease                  : R² = -0.739 (43 samples)
+Anemia Sickle Cell                 : R² = -0.612 (14 samples)
+
+RIDGE REGRESSION PERFORMANCE (filtered outliers):
+----------------------------------------
+Mean R²: -126.369
+Median R²: -1.107
+Best R²: 0.998
+Worst R²: -590.143
+
+Top 3 Ridge Performers:
+  Adenoma                       : R² = 0.998
+  Asthma                        : R² = 0.993
+  Anorexia                      : R² = 0.944
+
+SAMPLE SIZE IMPACT ANALYSIS:
+----------------------------------------
+Correlation (Sample Size vs R²): 0.388
+
+Small datasets (<30 samples): 6 diseases
+  Average R²: -1.546
+Large datasets (>=30 samples): 10 diseases
+  Average R²: 0.343
+
+SPECIES DIVERSITY IMPACT:
+----------------------------------------
+Correlation (Species Count vs R²): 0.138
+
+High diversity (>=500 species): 7 diseases
+  Average R²: -0.047
+Low diversity (<500 species): 9 diseases
+  Average R²: -0.612
+
+TARGET SPECIES ANALYSIS:
+----------------------------------------
+Most common target species:
+  Unknown             : 9 diseases, avg R² = -0.153
+  Bacteroides         : 5 diseases, avg R² = -1.194
+  Eubacterium         : 2 diseases, avg R² = 0.755
+  Enterococcus        : 1 diseases, avg R² = nan
+
+RECOMMENDATIONS FOR IMPROVEMENT:
+======================================================================
+1. EXCELLENT PERFORMERS (R² >= 0.8):
+   - 4 diseases show excellent predictability
+   - These models can be used confidently for classification
+   - Diseases: Adenoma, Anorexia, Arthritis Juvenile, Asthma
+
+2. IMPROVEMENT OPPORTUNITIES (R² < 0.3):
+   - 7 diseases need model improvement
+   - Consider: more features, different algorithms, data preprocessing
+   - Diseases: Alzheimer Disease, Anemia Sickle Cell, Arthritis Reactive, Attention Deficit Disorder with Hyperactivity, Autism Spectrum Disorder, Autistic Disorder, Behcet Syndrome
+
+3. GENERAL RECOMMENDATIONS:
+   - Random Forest generally outperforms Ridge Regression
+   - Diseases with more samples tend to have better predictions
+   - Consider ensemble methods for improved accuracy
+   - Feature engineering could boost performance for struggling diseases
+
+4. DEPLOYMENT READINESS:
+   - 7/16 diseases ready for deployment (R² >= 0.6)
+   - Overall success rate: 43.8%
+
++ Visualizations saved to: r2_analysis_visualizations.png
+
+======================================================================
+R² ANALYSIS COMPLETE
+Files generated:
+  - quick_r2_results.csv (raw results)
+  - r2_analysis_visualizations.png (charts)
+======================================================================

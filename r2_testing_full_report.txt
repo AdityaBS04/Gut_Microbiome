@@ -1,0 +1,238 @@
+==========================================================================================
+COMPREHENSIVE R² TESTING REPORT FOR DISEASE CLASSIFICATION
+==========================================================================================
+
+DATASET OVERVIEW:
+--------------------------------------------------
+Total diseases analyzed: 17
+Total data records: 81,130
+Total unique samples: 551
+Average records per disease: 4772
+Average samples per disease: 32
+
+DETAILED DISEASE ANALYSIS:
+------------------------------------------------------------------------------------------
+
+ARTHRITIS JUVENILE:
+  Records: 639 | Samples: 50 | Species: 51
+  File size: 0.07 MB
+  Abundance: mean=9.2457, std=19.9637, range=[0.0275, 122.254]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Arthritis, Juvenile:639...
+
+ARTHRITIS RHEUMATOID:
+  Records: 7,347 | Samples: 50 | Species: 483
+  File size: 0.87 MB
+  Abundance: mean=1.3611, std=4.3257, range=[0.0001, 67.3028]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=48.9+/-10.0, range=27-66, n=7036
+  Missing data: project_id(100.0%), host_age(4.23%), sex(4.23%)
+  Sex distribution: Female:5412, Male:1624
+  Phenotypes: Rheumatoid Arthritis:7347...
+
+ASTHMA:
+  Records: 745 | Samples: 50 | Species: 95
+  File size: 0.06 MB
+  Abundance: mean=8.8809, std=25.0968, range=[0.0025, 195.979]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=0.5+/-0.5, range=0-1, n=745
+  Missing data: project_id(100.0%), sex(100.0%)
+  Phenotypes: Asthma:745...
+
+ALZHEIMER DISEASE:
+  Records: 2,735 | Samples: 43 | Species: 1007
+  File size: 0.32 MB
+  Abundance: mean=2.2048, std=10.385, range=[0.0012, 186.406]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=38.1+/-23.0, range=0-56, n=1984
+  Missing data: project_id(100.0%), host_age(27.46%), sex(27.46%)
+  Sex distribution: Female:1081, Male:903
+  Phenotypes: Alzheimer Disease:2735...
+
+AUTISTIC DISORDER:
+  Records: 1,111 | Samples: 42 | Species: 86
+  File size: 0.1 MB
+  Abundance: mean=4.7498, std=14.2778, range=[0.0048, 200.0]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Autistic Disorder:1111...
+
+ANOREXIA:
+  Records: 14,712 | Samples: 38 | Species: 1822
+  File size: 1.54 MB
+  Abundance: mean=0.5145, std=3.7825, range=[0.0014, 68.6036]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Anorexia:14712...
+
+DIABETES MELLITUS:
+  Records: 10,012 | Samples: 33 | Species: 1906
+  File size: 1.27 MB
+  Abundance: mean=0.6578, std=4.5439, range=[0.0012, 95.9326]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=55.0+/-15.7, range=16-75, n=10012
+  Missing data: project_id(100.0%)
+  Sex distribution: Male:5765, Female:4247
+  Phenotypes: Diabetes Mellitus:10012...
+
+ADENOMA:
+  Records: 3,382 | Samples: 32 | Species: 287
+  File size: 0.31 MB
+  Abundance: mean=1.7577, std=4.2402, range=[-0.0, 37.0338]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=64.2+/-8.2, range=53-89, n=3382
+  Missing data: project_id(100.0%), sex(100.0%)
+  Phenotypes: Small adenoma:2312, Large adenoma:1070...
+
+ARTHRITIS REACTIVE:
+  Records: 1,078 | Samples: 32 | Species: 94
+  File size: 0.11 MB
+  Abundance: mean=3.68, std=11.7338, range=[0.0027, 97.6573]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Arthritis, Reactive:1078...
+
+BIPOLAR DISORDER:
+  Records: 8,530 | Samples: 31 | Species: 1397
+  File size: 1.08 MB
+  Abundance: mean=0.7256, std=3.9713, range=[0.0015, 69.7341]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=45.1+/-12.4, range=27-67, n=8530
+  Missing data: project_id(100.0%)
+  Sex distribution: Female:6652, Male:1878
+  Phenotypes: Bipolar Disorder:8530...
+
+ATHEROSCLEROSIS:
+  Records: 2,672 | Samples: 27 | Species: 295
+  File size: 0.28 MB
+  Abundance: mean=2.021, std=4.6851, range=[0.0007, 51.7405]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), country(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Symptomatic atherosclerosis:2672...
+
+ATTENTION DEFICIT DISORDER WITH HYPERACTIVITY:
+  Records: 8,268 | Samples: 27 | Species: 1551
+  File size: 1.5 MB
+  Abundance: mean=0.6519, std=4.4683, range=[0.003, 93.1299]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=35.1+/-19.2, range=0-66, n=8268
+  Missing data: project_id(100.0%)
+  Sex distribution: Male:5046, Female:3222
+  Phenotypes: Attention Deficit Disorder with Hyperactivity:8268...
+
+AUTOIMMUNE DISEASES:
+  Records: 8,059 | Samples: 27 | Species: 1591
+  File size: 1.07 MB
+  Abundance: mean=0.6688, std=4.1456, range=[0.0017, 84.807]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=51.0+/-20.0, range=2-79, n=8059
+  Missing data: project_id(100.0%)
+  Sex distribution: Female:6118, Male:1941
+  Phenotypes: Autoimmune Diseases:8059...
+
+AUTISM SPECTRUM DISORDER:
+  Records: 8,083 | Samples: 25 | Species: 1677
+  File size: 1.14 MB
+  Abundance: mean=0.6172, std=4.3158, range=[0.0017, 89.9221]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=12.7+/-12.8, range=3-59, n=8083
+  Missing data: project_id(100.0%)
+  Sex distribution: Male:6204, Female:1879
+  Phenotypes: Autism Spectrum Disorder:8083...
+
+BEHCET SYNDROME:
+  Records: 2,501 | Samples: 24 | Species: 276
+  File size: 0.25 MB
+  Abundance: mean=1.814, std=6.4607, range=[-0.0, 91.3426]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Behcet's disease:2501...
+
+ANEMIA SICKLE CELL:
+  Records: 894 | Samples: 14 | Species: 190
+  File size: 0.11 MB
+  Abundance: mean=3.132, std=8.8926, range=[0.0009, 90.1588]
+  Zero abundance: 0 records (0.0%)
+  Missing data: project_id(100.0%), host_age(100.0%), sex(100.0%)
+  Phenotypes: Anemia, Sickle Cell:894...
+
+COVID 19:
+  Records: 362 | Samples: 6 | Species: 149
+  File size: 0.03 MB
+  Abundance: mean=3.2243, std=12.8106, range=[-0.0, 94.2507]
+  Zero abundance: 0 records (0.0%)
+  Age: mean=58.3+/-12.5, range=46-71, n=362
+  Missing data: project_id(100.0%)
+  Sex distribution: Female:362
+  Phenotypes: covid-19:362...
+
+==========================================================================================
+R² TESTING RECOMMENDATIONS
+==========================================================================================
+
+1. TARGET VARIABLE (for regression R² testing):
+   - Primary: relative_abundance (continuous, 0-200 range)
+   - Alternative: log-transformed abundance for better distribution
+
+2. PREDICTOR FEATURES:
+   - Microbiome features: scientific_name (categorical with 1000+ species)
+   - Demographics: host_age (continuous, with missing data)
+   - Geographic: country (categorical)
+   - Clinical: phenotype (disease subtype, categorical)
+   - Technical: run_id (sample identifier)
+
+3. DATA QUALITY CONSIDERATIONS:
+   - High missing data diseases (>50% missing):
+     * Arthritis Juvenile: project_id, host_age, sex
+     * Arthritis Rheumatoid: project_id
+     * Asthma: project_id, sex
+     * Alzheimer Disease: project_id
+     * Autistic Disorder: project_id, host_age, sex
+     * Anorexia: project_id, host_age, sex
+     * Diabetes Mellitus: project_id
+     * Adenoma: project_id, sex
+     * Arthritis Reactive: project_id, host_age, sex
+     * Bipolar Disorder: project_id
+     * Atherosclerosis: project_id, country, host_age, sex
+     * Attention Deficit Disorder with Hyperactivity: project_id
+     * Autoimmune Diseases: project_id
+     * Autism Spectrum Disorder: project_id
+     * Behcet Syndrome: project_id, host_age, sex
+     * Anemia Sickle Cell: project_id, host_age, sex
+     * COVID 19: project_id
+
+4. RECOMMENDED R² TEST SCENARIOS:
+   a) Species-level abundance prediction (by disease)
+   b) Cross-disease abundance pattern analysis
+   c) Age-based microbiome prediction (where age data available)
+   d) Geographic variation modeling
+   e) Phenotype-specific abundance patterns
+
+5. STATISTICAL MODELING STRATEGIES:
+   - Random Forest Regression for species abundance prediction
+   - Ridge/Lasso regression for high-dimensional species data
+   - Mixed-effects models accounting for sample clustering
+   - Cross-validation with proper train/validation/test splits
+
+6. SAMPLE SIZE ASSESSMENT:
+   - Adequate samples (>=30): 10 diseases
+   - Limited samples (<20): 2 diseases
+   - Limited sample diseases: Anemia Sickle Cell, COVID 19
+
+7. NEXT STEPS FOR R² TESTING:
+   1. Create abundance matrix (samples × species)
+   2. Handle missing values and zeros
+   3. Apply appropriate transformations (log, CLR, etc.)
+   4. Feature selection for high-dimensional data
+   5. Implement cross-validation framework
+   6. Calculate R² scores with confidence intervals
+Traceback (most recent call last):
+  File "C:\Users\abhir\OneDrive\Desktop\capstone\gutmicrobiome_new\Gut_Microbiome\r2_testing_report.py", line 202, in <module>
+    create_r2_testing_report()
+  File "C:\Users\abhir\OneDrive\Desktop\capstone\gutmicrobiome_new\Gut_Microbiome\r2_testing_report.py", line 197, in create_r2_testing_report
+    print(f"\n\u2713 Summary saved to: disease_datasets_r2_summary.csv")
+  File "C:\Users\abhir\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2713' in position 2: character maps to <undefined>
