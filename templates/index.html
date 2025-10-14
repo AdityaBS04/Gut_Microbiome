@@ -139,8 +139,23 @@
                             </ul>
                         </div>
                         
-                        <!-- Input Methods -->
-                        <div class="row">
+                        <!-- Model Selection -->
+                        <div class="mb-4">
+                            <h5><i class="fas fa-cogs text-success"></i> Choose Analysis Type</h5>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="modelType" id="textModel" value="text" checked>
+                                <label class="btn btn-outline-primary" for="textModel">
+                                    <i class="fas fa-file-csv"></i> Text Model (CSV Data)
+                                </label>
+                                <input type="radio" class="btn-check" name="modelType" id="visionModel" value="vision">
+                                <label class="btn btn-outline-primary" for="visionModel">
+                                    <i class="fas fa-image"></i> Vision Model (Image Analysis)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Text Model Input Methods -->
+                        <div id="textModelSection" class="row">
                             <div class="col-lg-6">
                                 <h4><i class="fas fa-upload text-primary"></i> Upload CSV File</h4>
                                 <div class="upload-area" id="uploadArea">
@@ -167,6 +182,29 @@
                                 <button class="btn btn-primary" onclick="predictFromManual()">
                                     <i class="fas fa-brain"></i> Predict from Manual Input
                                 </button>
+                            </div>
+                        </div>
+
+                        <!-- Vision Model Input Section -->
+                        <div id="visionModelSection" class="row" style="display: none;">
+                            <div class="col-12">
+                                <h4><i class="fas fa-camera text-primary"></i> Upload Medical Image</h4>
+                                <div class="upload-area" id="imageUploadArea">
+                                    <i class="fas fa-image fa-3x mb-3 text-muted"></i>
+                                    <h5>Drop your medical image here or click to browse</h5>
+                                    <p class="text-muted">Supported formats: PNG, JPG, JPEG, BMP, TIFF</p>
+                                    <input type="file" id="imageInput" accept=".png,.jpg,.jpeg,.bmp,.tiff" style="display: none;">
+                                </div>
+                                <div class="mt-3">
+                                    <div class="feature-info">
+                                        <h6><i class="fas fa-info-circle text-info"></i> Vision Model Analysis</h6>
+                                        <ul class="mb-0">
+                                            <li><strong>Health Assessment:</strong> First determines if the image shows healthy or unhealthy tissue</li>
+                                            <li><strong>Disease Classification:</strong> If unhealthy, identifies specific conditions: Polyps, Ulcerative Colitis, or Esophagitis</li>
+                                            <li><strong>Smart Flow:</strong> Healthy images skip disease classification entirely</li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         
@@ -210,8 +248,11 @@
         // File upload handling
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageInput = document.getElementById('imageInput');
         
         uploadArea.addEventListener('click', () => fileInput.click());
+        imageUploadArea.addEventListener('click', () => imageInput.click());
         
         uploadArea.addEventListener('dragover', (e) => {
             e.preventDefault();
@@ -235,6 +276,44 @@
             if (e.target.files.length > 0) {
                 handleFile(e.target.files[0]);
             }
+        });
+
+        // Image upload handling
+        imageUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.add('dragover');
+        });
+        
+        imageUploadArea.addEventListener('dragleave', () => {
+            imageUploadArea.classList.remove('dragover');
+        });
+        
+        imageUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleImageFile(files[0]);
+            }
+        });
+        
+        imageInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        // Model type switching
+        document.querySelectorAll('input[name="modelType"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'text') {
+                    document.getElementById('textModelSection').style.display = 'block';
+                    document.getElementById('visionModelSection').style.display = 'none';
+                } else if (this.value === 'vision') {
+                    document.getElementById('textModelSection').style.display = 'none';
+                    document.getElementById('visionModelSection').style.display = 'block';
+                }
+            });
         });
         
         function handleFile(file) {
@@ -297,6 +376,36 @@
                 alert('Error: ' + error.message);
             });
         }
+
+        function handleImageFile(file) {
+            if (!file.name.match(/\.(png|jpg|jpeg|bmp|tiff)$/i)) {
+                alert('Please upload an image file (PNG, JPG, JPEG, BMP, TIFF)');
+                return;
+            }
+            
+            const formData = new FormData();
+            formData.append('image', file);
+            
+            showLoading();
+            
+            fetch('/predict_vision', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideLoading();
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    displayVisionResults(data.results);
+                }
+            })
+            .catch(error => {
+                hideLoading();
+                alert('Error: ' + error.message);
+            });
+        }
         
         function loadSampleData() {
             fetch('/sample_data')
@@ -347,6 +456,68 @@
             
             document.getElementById('results').style.display = 'block';
         }
+
+        function displayVisionResults(results) {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '';
+
+            // Health Assessment (Identification Results)
+            if (results.identification && results.identification.result) {
+                const identificationCard = document.createElement('div');
+                identificationCard.className = 'prediction-card p-3 mb-3';
+                
+                let identificationHtml = `
+                    <h6><i class="fas fa-heartbeat text-info"></i> Health Assessment</h6>
+                    <div class="mt-2">
+                        <span class="badge ${results.identification.result === 'Healthy' ? 'bg-success' : 'bg-warning'} fs-6">${results.identification.result}</span>
+                    </div>
+                `;
+                
+                identificationCard.innerHTML = identificationHtml;
+                container.appendChild(identificationCard);
+            }
+
+            // Disease Classification (only shown if unhealthy)
+            if (results.classification && results.classification.length > 0) {
+                const classificationCard = document.createElement('div');
+                classificationCard.className = 'prediction-card p-3 mb-3';
+                
+                let classificationHtml = `<h6><i class="fas fa-search-plus text-danger"></i> Disease Classification</h6>`;
+                
+                results.classification.forEach(pred => {
+                    let badgeColor = 'primary';
+                    if (pred.probability > 70) badgeColor = 'danger';
+                    else if (pred.probability > 50) badgeColor = 'warning';
+                    else if (pred.probability > 30) badgeColor = 'info';
+                    
+                    classificationHtml += `
+                        <div class="disease-item">
+                            <div class="flex-grow-1">
+                                <strong>${pred.class}</strong>
+                                <div class="probability-bar" style="width: ${pred.probability}%"></div>
+                            </div>
+                            <span class="badge bg-${badgeColor} ms-3">${pred.probability}%</span>
+                        </div>
+                    `;
+                });
+                
+                classificationCard.innerHTML = classificationHtml;
+                container.appendChild(classificationCard);
+            } else if (results.identification && results.identification.result === 'Healthy') {
+                // Show message for healthy images
+                const healthyCard = document.createElement('div');
+                healthyCard.className = 'prediction-card p-3 mb-3';
+                healthyCard.innerHTML = `
+                    <h6><i class="fas fa-check-circle text-success"></i> Analysis Complete</h6>
+                    <p class="text-success mb-0">
+                        <i class="fas fa-leaf"></i> Image shows healthy tissue - no disease classification needed.
+                    </p>
+                `;
+                container.appendChild(healthyCard);
+            }
+            
+            document.getElementById('results').style.display = 'block';
+        }
         
         // Check model status on load
         fetch('/health')
@@ -356,7 +527,16 @@
                 document.body.insertAdjacentHTML('afterbegin', `
                     <div class="alert alert-warning alert-dismissible fade show" role="alert">
                         <i class="fas fa-exclamation-triangle"></i>
-                        <strong>Model not loaded!</strong> Please train the model first using: <code>python run_gutmlc.py --mode quick</code>
+                        <strong>Text Model not loaded!</strong> Please train the model first using: <code>python run_gutmlc.py --mode quick</code>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                `);
+            }
+            if (!data.vision_models_loaded) {
+                document.body.insertAdjacentHTML('afterbegin', `
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Vision Models Status:</strong> Classification: ${data.classification_model_loaded ? '✓' : '✗'}, Identification: ${data.identification_model_loaded ? '✓' : '✗'}
                         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                     </div>
                 `);

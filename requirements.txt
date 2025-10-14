@@ -11,3 +11,6 @@ imbalanced-learn>=0.8.0
 statsmodels>=0.13.0
 jupyter>=1.0.0
 plotly>=5.0.0
+torch>=1.12.0
+torchvision>=0.13.0
+Pillow>=8.0.0
